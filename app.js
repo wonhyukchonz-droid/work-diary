@@ -1,5 +1,5 @@
 "use strict";
-var CFG={api:"https://script.google.com/macros/s/AKfycbwdx1HadTitpGXy_qefae-zlK0DI0wTq4EgeLMvVjaiRAuOT4DjlYB_B1TgillZBJllZw/exec",survey:"https://vuw.au1.qualtrics.com/jfe/form/SV_2bqnPFlzuryltBQ",sid:"SV_2bqnPFlzuryltBQ",origin:"https://vuw.au1.qualtrics.com"};
+var CFG={api:"https://script.google.com/macros/s/AKfycbwdx1HadTitpGXy_qefae-zlK0DI0wTq4EgeLMvVjaiRAuOT4DjlYB_B1TgillZBJllZw/exec",survey:"https://vuw.au1.qualtrics.com/jfe/form/SV_8iXD6kONJpxpiaq",sid:"SV_8iXD6kONJpxpiaq",origin:"https://vuw.au1.qualtrics.com"};
 var TX={
 TH:{title:"บันทึกการทำงานรายวัน",hello:"สวัสดี มาเริ่มกันเลย",intro:"ตอบสั้น ๆ วันละ 2 ครั้ง เป็นเวลา 10 วันทำการ แอปจะแจ้งเตือนเมื่อถึงเวลา",nick:"ตั้งชื่อเล่นที่ไม่ใช่ชื่อจริง",ph:"เช่น มะม่วงหวาน",team:"รหัสทีม (ถ้ามี)",start:"เริ่มใช้งาน",once:"ตั้งครั้งเดียว ไม่ต้องกรอกอีก",have:"เคยสมัครแล้วในเครื่องอื่น",
  taken:"มีคนใช้ชื่อนี้แล้ว ลองชื่ออื่น หรือแตะชื่อด้านล่าง",short:"กรุณาตั้งชื่ออย่างน้อย 2 ตัวอักษร",busy:"ขณะนี้มีผู้สมัครจำนวนมาก กรุณาลองใหม่ภายหลัง",net:"เชื่อมต่อไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง",
