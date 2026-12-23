@@ -24,7 +24,7 @@ EN:{title:"Daily work diary",hello:"Hello, let's begin",intro:"Two short check-i
 var A=document.getElementById("app"),mem={},me=null,vkey=null,inst=null,view="home",openS=null,skipIos=false;
 function get(k){try{var v=localStorage.getItem("wd_"+k);return v===null?mem[k]||null:v;}catch(e){return mem[k]||null;}}
 function put(k,v){mem[k]=v;try{v===null?localStorage.removeItem("wd_"+k):localStorage.setItem("wd_"+k,v);}catch(e){}}
-var lang=(get("lang")||new URLSearchParams(location.search).get("lang")||"TH").toUpperCase()==="EN"?"EN":"TH";
+var lk=new URLSearchParams(location.search).get("lang"),lang=(lk||get("lang")||"TH").toUpperCase()==="EN"?"EN":"TH";if(lk)put("lang",lang);
 function t(k,o){var s=TX[lang][k];for(var x in o||{})s=s.replace("{"+x+"}",o[x]);return s;}
 var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),app=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches,inapp=/ Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
 if(/ Line\//i.test(ua)&&location.search.indexOf("openExternalBrowser")<0)location.replace(location.pathname+(location.search?location.search+"&":"?")+"openExternalBrowser=1");
@@ -58,7 +58,7 @@ function swState(){if("caches"in window)caches.open("wd-state").then(function(c)
 function ics(){var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Work Diary//TH"],u=location.origin+location.pathname;me.days.forEach(function(d,i){[["AM",me.am],["PM",me.pm]].forEach(function(x){var z=d.replace(/-/g,"")+"T"+x[1].replace(":","")+"00",w=new Date(d+"T"+x[1]+":00+07:00").toISOString().replace(/[-:]|\.\d+/g,"");
   L.push("BEGIN:VEVENT","UID:"+me.id+"-"+z+"@workdiary","DTSTAMP:"+w,"DTSTART:"+w,"DURATION:PT5M","SUMMARY:"+t("title")+" "+(i+1)+"/10","DESCRIPTION:"+u,"URL:"+u,"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+t("title"),"TRIGGER:PT0M","END:VALARM","END:VEVENT");});});
   L.push("END:VCALENDAR");var a=E("a",{href:URL.createObjectURL(new Blob([L.join("\r\n")],{type:"text/calendar"})),download:"work-diary.ics"});document.body.appendChild(a);a.click();a.remove();}
-function top_(){return E("header",{},[E("b",{text:me?me.nick:t("title")}),E("button",{cls:"lnk",text:t("other_lang"),on:function(){lang=lang==="TH"?"EN":"TH";put("lang",lang);swState();if(me)auth("lang",{lang:lang}).catch(function(){});draw();}})]);}
+function top_(){return E("header",{},[E("b",{text:me?me.nick:t("title")}),E("button",{cls:"lnk",text:t("other_lang"),on:function(){lang=lang==="TH"?"EN":"TH";put("lang",lang);if(location.search)try{history.replaceState(null,"",location.pathname);}catch(e){}swState();if(me)auth("lang",{lang:lang}).catch(function(){});draw();}})]);}
 function card(cls,k){return E("section",{cls:"card "+(cls||"")},k);}
 function draw(){document.documentElement.lang=lang.toLowerCase();A.innerHTML="";A.appendChild(top_());
   if(!me){if(inapp&&!/ Line\//i.test(ua))return A.appendChild(card("main",[E("h1",{text:t("inapp")}),E("p",{text:t("inappP")})]));if(ios&&!app&&!skipIos)return iosP();return view==="pair"?pair():sign();}
@@ -93,5 +93,5 @@ addEventListener("beforeinstallprompt",function(e){e.preventDefault();inst=e;if(
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&!openS&&me)refresh();});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 if(get("me")&&get("token"))try{me=JSON.parse(get("me"));}catch(e){}
-draw();if(get("token")){refresh();flush();}
+if(lk)swState();draw();if(get("token")){refresh();flush();}
 call({op:"key"}).then(function(r){vkey=r.key;var b=document.getElementById("ab");if(b)b.disabled=false;}).catch(function(){});
