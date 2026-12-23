@@ -1,4 +1,4 @@
-var V="wd-2",F=["./","index.html","app.js","manifest.webmanifest","icon-192.png"];
+var V="wd-3",F=["./","index.html","app.js","manifest.webmanifest","icon-192.png"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(F);}).then(function(){return self.skipWaiting();}));});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V&&x!=="wd-state";}).map(function(x){return caches.delete(x);}));}).then(function(){return self.clients.claim();}));});
 // newest version first, saved copy when offline
