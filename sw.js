@@ -1,6 +1,6 @@
-var V="wd19-1",F=["./","index.html","app.js","manifest.webmanifest","icon-192.png"];
+var V="wd19-2",F=["./","index.html","app.js","manifest.webmanifest","icon-192.png"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(F);}).then(function(){return self.skipWaiting();}));});
-self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return /^wd\d+-/.test(x)&&x!==V;}).map(function(x){return caches.delete(x);}));}).then(function(){return self.clients.claim();}));});
+self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return /^wd\d*-\d+$/.test(x)&&x!==V;}).map(function(x){return caches.delete(x);}));}).then(function(){return self.clients.claim();}));});
 // newest version first, saved copy when offline
 self.addEventListener("fetch",function(e){var u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin)return;
   e.respondWith(fetch(e.request).then(function(r){if(r.ok){var k=r.clone();caches.open(V).then(function(c){c.put(e.request,k);});}return r;}).catch(function(){return caches.match(e.request,{ignoreSearch:true}).then(function(r){return r||caches.match("index.html");});}));});
